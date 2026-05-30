@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faithful Paws | Professional Dog Training — Fairfield, CA</title>
+  <meta name="description" content="Faith Norman, certified professional dog trainer in Fairfield, CA. In-home training, puppy programs, group classes, and more. Building connection, clarity, and safety." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal:  { DEFAULT: '#2b2b2b', light: '#3f3f3f', dark: '#1a1a1a' },
+            gold:      { DEFAULT: '#c9973a', light: '#e0b05a', dark: '#a87a25', pale: '#fdf3e3' },
+            cream:     { DEFAULT: '#f7f1e8', dark: '#ede4d4' },
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            body:    ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    h1, h2, .font-display { font-family: 'Playfair Display', Georgia, serif; }
+
+    /* smooth underline hover */
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 2px;
+      background: #c9973a;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    /* paw print bullet */
+    .paw-list li::before {
+      content: '🐾';
+      margin-right: 0.5rem;
+      font-size: 0.85em;
+    }
+
+    /* fade-in on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* hero gradient overlay */
+    .hero-overlay {
+      background: linear-gradient(135deg, rgba(43,43,43,0.82) 0%, rgba(43,43,43,0.55) 60%, rgba(201,151,58,0.25) 100%);
+    }
+
+    /* gold underline decoration */
+    .section-title-underline {
+      display: inline-block;
+      position: relative;
+      padding-bottom: 0.35rem;
+    }
+    .section-title-underline::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 60%; height: 3px;
+      background: #c9973a;
+      border-radius: 2px;
+    }
+
+    /* card hover lift */
+    .card-hover {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+    }
+
+    /* sticky CTA bar */
+    #sticky-cta {
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    #sticky-cta.hidden-bar {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body class="bg-cream text-charcoal antialiased">
+
+  <!-- ═══════════════════════════════════════════════
+       STICKY TOP CTA BAR (appears after hero scrolls out)
+  ════════════════════════════════════════════════ -->
+  <div id="sticky-cta" class="fixed top-0 left-0 right-0 z-50 bg-charcoal text-white text-sm py-2 px-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 hidden-bar">
+    <span class="font-medium text-gold-light">Ready to get started?</span>
+    <a href="tel:7076856192" class="hover:text-gold transition-colors font-semibold">📞 707-685-6192</a>
+    <a href="mailto:FAITHFULDOGPAWS@GMAIL.COM" class="hover:text-gold transition-colors font-semibold">✉ FAITHFULDOGPAWS@GMAIL.COM</a>
+    <a href="#contact" class="bg-gold hover:bg-gold-dark text-white text-xs font-bold px-4 py-1.5 rounded-full transition-colors">Book a Session</a>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════════════════════ -->
+  <nav id="main-nav" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#hero" class="flex items-center gap-2">
+        <span class="text-2xl">🐾</span>
+        <div class="leading-tight">
+          <div class="font-display text-lg font-bold text-white drop-shadow">Faithful Paws</div>
+          <div class="text-xs text-gold-light tracking-widest uppercase drop-shadow">Dog Training</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <ul class="hidden md:flex items-center gap-7 text-sm font-medium text-white">
+        <li><a href="#why-train" class="nav-link hover:text-gold transition-colors drop-shadow">Why Train</a></li>
+        <li><a href="#about" class="nav-link hover:text-gold transition-colors drop-shadow">About Faith</a></li>
+        <li><a href="#services" class="nav-link hover:text-gold transition-colors drop-shadow">Services</a></li>
+        <li><a href="#expectations" class="nav-link hover:text-gold transition-colors drop-shadow">Prep Guide</a></li>
+        <li>
+          <a href="#contact" class="bg-gold hover:bg-gold-dark text-white font-bold px-5 py-2 rounded-full transition-colors shadow-lg">
+            Contact Us
+          </a>
+        </li>
+      </ul>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden text-white p-2 rounded" aria-label="Open menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-charcoal-dark/95 backdrop-blur-md px-6 pb-6 pt-2">
+      <ul class="flex flex-col gap-4 text-white font-medium">
+        <li><a href="#why-train" class="block py-2 border-b border-white/10 hover:text-gold transition-colors" onclick="closeMobile()">Why Train</a></li>
+        <li><a href="#about" class="block py-2 border-b border-white/10 hover:text-gold transition-colors" onclick="closeMobile()">About Faith</a></li>
+        <li><a href="#services" class="block py-2 border-b border-white/10 hover:text-gold transition-colors" onclick="closeMobile()">Services</a></li>
+        <li><a href="#expectations" class="block py-2 border-b border-white/10 hover:text-gold transition-colors" onclick="closeMobile()">Prep Guide</a></li>
+        <li><a href="#contact" class="block bg-gold text-white text-center font-bold py-3 rounded-full mt-2 hover:bg-gold-dark transition-colors" onclick="closeMobile()">Contact Us</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <!-- ═══════════════════════════════════════════════
+       HERO SECTION
+  ════════════════════════════════════════════════ -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+
+    <!-- Background image placeholder -->
+    <div class="absolute inset-0 bg-charcoal-dark">
+      <img
+        src="https://placehold.co/1600x900/2b2b2b/c9973a?text=Faith+%26+Amelia+—+Action+Shot"
+        alt="Faith Norman training dogs in Fairfield CA"
+        class="w-full h-full object-cover opacity-60"
+      />
+    </div>
+
+    <!-- Overlay -->
+    <div class="hero-overlay absolute inset-0"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 text-center text-white max-w-4xl mx-auto px-6 py-24">
+
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 bg-gold/20 border border-gold/40 text-gold-light text-sm font-semibold px-4 py-2 rounded-full mb-6 backdrop-blur-sm">
+        <span>🎓</span> Certified Professional Trainer · Fairfield, CA
+      </div>
+
+      <h1 class="font-display text-5xl md:text-7xl font-extrabold leading-tight mb-6">
+        Training Isn't Just<br/>
+        <span class="text-gold">Obedience.</span><br/>
+        It's <span class="italic">Connection.</span>
+      </h1>
+
+      <p class="text-xl md:text-2xl text-white/85 font-light max-w-2xl mx-auto mb-10 leading-relaxed">
+        I'm Faith Norman — and I help dogs and their people build the clarity,
+        communication, and confidence they both deserve.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#contact"
+           class="w-full sm:w-auto bg-gold hover:bg-gold-dark text-white font-bold text-lg px-10 py-4 rounded-full shadow-2xl transition-all hover:scale-105 hover:shadow-gold/30">
+          Book Your First Session
+        </a>
+        <a href="#about"
+           class="w-full sm:w-auto border-2 border-white/60 hover:border-white text-white font-semibold text-lg px-10 py-4 rounded-full transition-all hover:bg-white/10">
+          Meet Faith →
+        </a>
+      </div>
+
+      <!-- Quick contact pills -->
+      <div class="mt-10 flex flex-wrap justify-center gap-4 text-sm">
+        <a href="tel:7076856192" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white px-4 py-2 rounded-full transition-colors">
+          📞 707-685-6192
+        </a>
+        <a href="tel:7073894691" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white px-4 py-2 rounded-full transition-colors">
+          📞 707-389-4691
+        </a>
+        <a href="mailto:FAITHFULDOGPAWS@GMAIL.COM" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white px-4 py-2 rounded-full transition-colors">
+          ✉ Email Us
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 animate-bounce">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+      </svg>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       TRUST BAR
+  ════════════════════════════════════════════════ -->
+  <div class="bg-charcoal text-white py-5">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+        <div class="py-2">
+          <div class="text-gold font-display text-2xl font-bold">15+</div>
+          <div class="text-xs text-white/60 uppercase tracking-wider mt-0.5">Years Experience</div>
+        </div>
+        <div class="py-2 border-x border-white/10">
+          <div class="text-gold font-display text-2xl font-bold">4</div>
+          <div class="text-xs text-white/60 uppercase tracking-wider mt-0.5">Certifications</div>
+        </div>
+        <div class="py-2 border-r border-white/10">
+          <div class="text-gold font-display text-2xl font-bold">5</div>
+          <div class="text-xs text-white/60 uppercase tracking-wider mt-0.5">Service Types</div>
+        </div>
+        <div class="py-2">
+          <div class="text-gold font-display text-2xl font-bold">100%</div>
+          <div class="text-xs text-white/60 uppercase tracking-wider mt-0.5">Force-Free Methods</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════
+       WHY TRAIN YOUR DOG
+  ════════════════════════════════════════════════ -->
+  <section id="why-train" class="py-24 bg-cream">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <!-- Section header -->
+      <div class="text-center mb-16 reveal">
+        <p class="text-gold font-semibold uppercase tracking-widest text-sm mb-3">The Benefits</p>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-charcoal mb-4">
+          Why Train Your Dog?
+        </h2>
+        <p class="text-charcoal/60 text-lg max-w-2xl mx-auto">
+          Training transforms your relationship with your dog from frustrating to fulfilling — for both of you.
+        </p>
+      </div>
+
+      <!-- Value prop cards -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <div class="reveal bg-white rounded-2xl p-7 shadow-sm card-hover border border-cream-dark">
+          <div class="w-14 h-14 bg-gold/10 rounded-xl flex items-center justify-center mb-5 text-3xl">🛡️</div>
+          <h3 class="font-display text-xl font-bold text-charcoal mb-3">Safety &amp; Confidence</h3>
+          <p class="text-charcoal/65 text-sm leading-relaxed">
+            A trained dog listens to commands in real-world situations — keeping them safe, and giving you peace of mind on every walk or outing.
+          </p>
+        </div>
+
+        <div class="reveal bg-white rounded-2xl p-7 shadow-sm card-hover border border-cream-dark" style="transition-delay:0.1s">
+          <div class="w-14 h-14 bg-gold/10 rounded-xl flex items-center justify-center mb-5 text-3xl">❤️</div>
+          <h3 class="font-display text-xl font-bold text-charcoal mb-3">Stronger Bond</h3>
+          <p class="text-charcoal/65 text-sm leading-relaxed">
+            Clear communication deepens your connection. When your dog understands you and you understand them, trust and joy grow naturally.
+          </p>
+        </div>
+
+        <div class="reveal bg-white rounded-2xl p-7 shadow-sm card-hover border border-cream-dark" style="transition-delay:0.2s">
+          <div class="w-14 h-14 bg-gold/10 rounded-xl flex items-center justify-center mb-5 text-3xl">✅</div>
+          <h3 class="font-display text-xl font-bold text-charcoal mb-3">Better Behavior</h3>
+          <p class="text-charcoal/65 text-sm leading-relaxed">
+            Less jumping, barking, pulling, and destruction. Replace unwanted habits with reliable behaviors that make daily life easier.
+          </p>
+        </div>
+
+        <div class="reveal bg-white rounded-2xl p-7 shadow-sm card-hover border border-cream-dark" style="transition-delay:0.3s">
+          <div class="w-14 h-14 bg-gold/10 rounded-xl flex items-center justify-center mb-5 text-3xl">🎉</div>
+          <h3 class="font-display text-xl font-bold text-charcoal mb-3">More Fun Together</h3>
+          <p class="text-charcoal/65 text-sm leading-relaxed">
+            A well-trained dog can come everywhere — playdates, road trips, hiking trails, restaurants with patios. Open the door to more adventures.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Pull quote -->
+      <div class="reveal mt-14 bg-charcoal rounded-2xl p-8 md:p-12 text-center">
+        <blockquote class="font-display text-2xl md:text-3xl text-white font-bold italic leading-snug max-w-3xl mx-auto">
+          "Training isn't just about obedience — it's about connection, clarity, and safety."
+        </blockquote>
+        <p class="text-gold mt-4 font-semibold">— Faith Norman, Faithful Paws</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       ABOUT FAITH
+  ════════════════════════════════════════════════ -->
+  <section id="about" class="py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <div class="grid lg:grid-cols-2 gap-14 items-center">
+
+        <!-- Image column -->
+        <div class="reveal order-2 lg:order-1">
+          <div class="relative">
+            <!-- Main photo -->
+            <div class="rounded-2xl overflow-hidden shadow-2xl">
+              <img
+                src="https://placehold.co/600x700/3f3f3f/c9973a?text=Faith+Norman+—+Headshot"
+                alt="Faith Norman, professional dog trainer"
+                class="w-full object-cover"
+              />
+            </div>
+            <!-- Service dog Amelia inset -->
+            <div class="absolute -bottom-6 -right-6 w-36 h-36 rounded-2xl overflow-hidden border-4 border-white shadow-xl">
+              <img
+                src="https://placehold.co/200x200/c9973a/ffffff?text=Amelia"
+                alt="Amelia, Faith's service dog"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <!-- Label -->
+            <div class="absolute -bottom-6 -right-6 translate-x-0 translate-y-16 w-36 text-center">
+              <p class="text-xs text-charcoal/50 font-medium mt-1">Amelia, Faith's service dog</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text column -->
+        <div class="reveal order-1 lg:order-2 pt-6 lg:pt-0">
+          <p class="text-gold font-semibold uppercase tracking-widest text-sm mb-3">About Me</p>
+          <h2 class="font-display text-4xl md:text-5xl font-bold text-charcoal mb-6 leading-tight">
+            A Lifetime of<br/><span class="section-title-underline">Loving Dogs</span>
+          </h2>
+
+          <div class="prose prose-charcoal text-charcoal/70 leading-relaxed space-y-4 text-base">
+            <p>
+              My story started at age 10, walking neighborhood dogs for 25 cents per half-hour. That spark never went out. I joined <strong class="text-charcoal">Pet Hotel Fairfield</strong> to ensure every dog in their care received genuine love and attention — not just a kennel stay.
+            </p>
+            <p>
+              From that foundation, I founded <strong class="text-charcoal">Faithful Paws</strong> with a simple mission: support both ends of the leash. Every handler deserves the tools and clarity to navigate real-world challenges with their dog.
+            </p>
+            <p>
+              I study constantly so you don't have to start from scratch. My education spans the spectrum of modern, science-based training — from service dog law to engagement-based play.
+            </p>
+          </div>
+
+          <!-- Credentials -->
+          <div class="mt-8 space-y-3">
+            <h3 class="font-display text-xl font-bold text-charcoal mb-4">Education &amp; Certifications</h3>
+
+            <div class="flex items-start gap-3 bg-gold/5 border border-gold/20 rounded-xl p-4">
+              <span class="text-2xl flex-shrink-0">🎓</span>
+              <div>
+                <p class="font-semibold text-charcoal text-sm">Bergin University of Canine Studies</p>
+                <p class="text-charcoal/60 text-sm">Associate's Degree in Service Dog Studies — service dog law, hands-on task training</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 bg-gold/5 border border-gold/20 rounded-xl p-4">
+              <span class="text-2xl flex-shrink-0">⭐</span>
+              <div>
+                <p class="font-semibold text-charcoal text-sm">StarMark School for Dog Trainers — Texas</p>
+                <p class="text-charcoal/60 text-sm">Behavior science, foundational obedience, shelter dog training, Obedience Intensive</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 bg-gold/5 border border-gold/20 rounded-xl p-4">
+              <span class="text-2xl flex-shrink-0">🐕</span>
+              <div>
+                <p class="font-semibold text-charcoal text-sm">Michael Ellis School for Dog Trainers</p>
+                <p class="text-charcoal/60 text-sm">Engagement-based training alongside her service dog, Amelia</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 bg-gold/5 border border-gold/20 rounded-xl p-4">
+              <span class="text-2xl flex-shrink-0">📚</span>
+              <div>
+                <p class="font-semibold text-charcoal text-sm">Karen Pryor Academy <span class="text-gold text-xs font-bold">(Ongoing)</span></p>
+                <p class="text-charcoal/60 text-sm">Clicker training, learning theory, modern science-based positive reinforcement</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       SERVICES & METHODOLOGY
+  ════════════════════════════════════════════════ -->
+  <section id="services" class="py-24 bg-cream">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <div class="text-center mb-16 reveal">
+        <p class="text-gold font-semibold uppercase tracking-widest text-sm mb-3">How I Work</p>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-charcoal mb-4">
+          Services &amp; Methodology
+        </h2>
+        <p class="text-charcoal/60 text-lg max-w-2xl mx-auto">
+          Every program is built around the same core belief: the dog's success depends equally on the human's skills. We work together.
+        </p>
+      </div>
+
+      <!-- Philosophy strip -->
+      <div class="reveal bg-charcoal-light text-white rounded-2xl p-8 md:p-10 mb-14 grid md:grid-cols-4 gap-6 text-center">
+        <div class="flex flex-col items-center gap-3">
+          <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center text-gold text-2xl">🎯</div>
+          <p class="font-semibold text-sm">Build Engagement</p>
+          <p class="text-white/55 text-xs">Create a dog who wants to work with you</p>
+        </div>
+        <div class="flex flex-col items-center gap-3">
+          <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center text-gold text-2xl">🏆</div>
+          <p class="font-semibold text-sm">Positive Reinforcement</p>
+          <p class="text-white/55 text-xs">Reward-based, science-backed techniques</p>
+        </div>
+        <div class="flex flex-col items-center gap-3">
+          <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center text-gold text-2xl">🧠</div>
+          <p class="font-semibold text-sm">Understand Needs</p>
+          <p class="text-white/55 text-xs">Every dog and handler is different</p>
+        </div>
+        <div class="flex flex-col items-center gap-3">
+          <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center text-gold text-2xl">🏠</div>
+          <p class="font-semibold text-sm">Create Structure</p>
+          <p class="text-white/55 text-xs">Routines dogs can understand and predict</p>
+        </div>
+      </div>
+
+      <!-- Service cards -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <div class="reveal bg-white rounded-2xl overflow-hidden shadow-sm card-hover border border-cream-dark">
+          <div class="h-48 overflow-hidden bg-charcoal/5">
+            <img src="https://placehold.co/600x300/3f3f3f/c9973a?text=In-Home+Training" alt="In-home dog training" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-2xl">🏡</span>
+              <h3 class="font-display text-xl font-bold text-charcoal">In-Home Training</h3>
+            </div>
+            <p class="text-charcoal/65 text-sm leading-relaxed">
+              Train where life actually happens. In-home sessions let us tackle real-world distractions — the doorbell, guests, the backyard, the kitchen — in the environment your dog lives in every day.
+            </p>
+          </div>
+        </div>
+
+        <div class="reveal bg-white rounded-2xl overflow-hidden shadow-sm card-hover border border-cream-dark" style="transition-delay:0.1s">
+          <div class="h-48 overflow-hidden bg-charcoal/5">
+            <img src="https://placehold.co/600x300/c9973a/ffffff?text=Community+Sessions" alt="Community dog training sessions" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-2xl">🌳</span>
+              <h3 class="font-display text-xl font-bold text-charcoal">Community Sessions</h3>
+            </div>
+            <p class="text-charcoal/65 text-sm leading-relaxed">
+              Practice in parks, pet stores, and public spaces. Real distractions, real results. Build the skills your dog needs to be a great citizen wherever you go.
+            </p>
+          </div>
+        </div>
+
+        <div class="reveal bg-white rounded-2xl overflow-hidden shadow-sm card-hover border border-cream-dark" style="transition-delay:0.2s">
+          <div class="h-48 overflow-hidden bg-charcoal/5">
+            <img src="https://placehold.co/600x300/2b2b2b/e0b05a?text=Puppy+Programs" alt="Puppy training program" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-2xl">🐶</span>
+              <h3 class="font-display text-xl font-bold text-charcoal">Puppy Programs</h3>
+            </div>
+            <p class="text-charcoal/65 text-sm leading-relaxed">
+              Start right. Socialization, bite inhibition, basic manners, and crate training — done early, done right. Set your puppy up for a lifetime of confident behavior.
+            </p>
+          </div>
+        </div>
+
+        <div class="reveal bg-white rounded-2xl overflow-hidden shadow-sm card-hover border border-cream-dark" style="transition-delay:0.3s">
+          <div class="h-48 overflow-hidden bg-charcoal/5">
+            <img src="https://placehold.co/600x300/3f3f3f/e0b05a?text=Group+Classes" alt="Group dog training classes" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-2xl">👥</span>
+              <h3 class="font-display text-xl font-bold text-charcoal">Group Classes</h3>
+            </div>
+            <p class="text-charcoal/65 text-sm leading-relaxed">
+              Learn alongside other dog-and-handler teams. Group settings build focus under distraction and give your dog invaluable exposure to other dogs in a controlled, positive environment.
+            </p>
+          </div>
+        </div>
+
+        <div class="reveal bg-white rounded-2xl overflow-hidden shadow-sm card-hover border border-cream-dark" style="transition-delay:0.4s">
+          <div class="h-48 overflow-hidden bg-charcoal/5">
+            <img src="https://placehold.co/600x300/a87a25/ffffff?text=Day+Training" alt="Day training for dogs" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-2xl">☀️</span>
+              <h3 class="font-display text-xl font-bold text-charcoal">Day Training</h3>
+            </div>
+            <p class="text-charcoal/65 text-sm leading-relaxed">
+              Drop your dog off and pick up a trained one. Day training lets Faith work with your dog directly — then walk you through the results so you can maintain the momentum at home.
+            </p>
+          </div>
+        </div>
+
+        <!-- CTA card -->
+        <div class="reveal bg-gold rounded-2xl p-8 flex flex-col justify-center items-center text-center card-hover shadow-sm" style="transition-delay:0.5s">
+          <span class="text-5xl mb-4">🐾</span>
+          <h3 class="font-display text-2xl font-bold text-white mb-3">Not Sure Where to Start?</h3>
+          <p class="text-white/85 text-sm mb-6 leading-relaxed">
+            Every dog is different. Reach out and we'll find the right fit for your dog's age, breed, and goals.
+          </p>
+          <a href="#contact" class="bg-white text-gold font-bold px-6 py-3 rounded-full hover:bg-cream transition-colors text-sm shadow">
+            Get in Touch →
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       CLIENT EXPECTATIONS / PREP GUIDE
+  ════════════════════════════════════════════════ -->
+  <section id="expectations" class="py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <div class="grid lg:grid-cols-2 gap-14 items-center">
+
+        <!-- Text column -->
+        <div class="reveal">
+          <p class="text-gold font-semibold uppercase tracking-widest text-sm mb-3">Before Your First Session</p>
+          <h2 class="font-display text-4xl md:text-5xl font-bold text-charcoal mb-6 leading-tight">
+            How to Set<br/><span class="section-title-underline">Yourself Up for Success</span>
+          </h2>
+          <p class="text-charcoal/65 leading-relaxed mb-8">
+            Training is a team effort — and your preparation matters just as much as your dog's. Here's what to know before we meet for the first time.
+          </p>
+
+          <ul class="space-y-4">
+
+            <li class="flex items-start gap-4">
+              <div class="w-10 h-10 flex-shrink-0 bg-gold/10 rounded-full flex items-center justify-center text-xl">🥩</div>
+              <div>
+                <p class="font-semibold text-charcoal">Bring plenty of high-value treats</p>
+                <p class="text-charcoal/60 text-sm mt-0.5">An easy-access treat pouch or holder makes rewarding fast and fluid. The faster the reward, the clearer the lesson.</p>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-4">
+              <div class="w-10 h-10 flex-shrink-0 bg-gold/10 rounded-full flex items-center justify-center text-xl">📝</div>
+              <div>
+                <p class="font-semibold text-charcoal">Be ready for a little homework</p>
+                <p class="text-charcoal/60 text-sm mt-0.5">Sessions are only a slice of the work. Practicing between appointments is where real change happens — short daily repetitions go a long way.</p>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-4">
+              <div class="w-10 h-10 flex-shrink-0 bg-gold/10 rounded-full flex items-center justify-center text-xl">⏱️</div>
+              <div>
+                <p class="font-semibold text-charcoal">Start with low expectations and short sessions</p>
+                <p class="text-charcoal/60 text-sm mt-0.5">Lasting behavior change takes time. Keep early sessions brief and celebrate small wins — momentum builds from there.</p>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-4">
+              <div class="w-10 h-10 flex-shrink-0 bg-gold/10 rounded-full flex items-center justify-center text-xl">🐾</div>
+              <div>
+                <p class="font-semibold text-charcoal">Bring poop bags and potty before you arrive</p>
+                <p class="text-charcoal/60 text-sm mt-0.5">Give your dog a bathroom break beforehand so they're comfortable and ready to focus — not distracted.</p>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-4">
+              <div class="w-10 h-10 flex-shrink-0 bg-gold/10 rounded-full flex items-center justify-center text-xl">🥣</div>
+              <div>
+                <p class="font-semibold text-charcoal">Don't feed a big meal beforehand</p>
+                <p class="text-charcoal/60 text-sm mt-0.5">A slightly hungry dog is a motivated dog. Treats work best when your pup has appetite to work for them.</p>
+              </div>
+            </li>
+
+          </ul>
+        </div>
+
+        <!-- Image column -->
+        <div class="reveal">
+          <div class="rounded-2xl overflow-hidden shadow-xl">
+            <img
+              src="https://placehold.co/600x700/c9973a/ffffff?text=Training+Action+Shot"
+              alt="Faith training a dog in the community"
+              class="w-full object-cover"
+            />
+          </div>
+          <div class="mt-6 bg-gold/10 border border-gold/30 rounded-2xl p-6">
+            <p class="font-display text-lg font-bold text-charcoal mb-2">The goal is partnership.</p>
+            <p class="text-charcoal/65 text-sm leading-relaxed">
+              I'm here to give <em>you</em> the tools, clarity, and communication skills to navigate any challenge your dog brings — now and in the future.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       CONTACT / FOOTER CTA
+  ════════════════════════════════════════════════ -->
+  <section id="contact" class="py-24 bg-charcoal text-white">
+    <div class="max-w-5xl mx-auto px-6">
+
+      <div class="text-center mb-14 reveal">
+        <p class="text-gold font-semibold uppercase tracking-widest text-sm mb-3">Let's Get Started</p>
+        <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">
+          Ready to Transform<br/>Your Relationship With Your Dog?
+        </h2>
+        <p class="text-white/65 text-lg max-w-xl mx-auto">
+          Reach out today — no pressure, no commitment. Let's talk about what your dog needs and find the right path forward.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 mb-16">
+
+        <!-- Contact methods -->
+        <div class="reveal space-y-4">
+          <h3 class="font-display text-2xl font-bold text-white mb-6">Get In Touch</h3>
+
+          <a href="tel:7076856192"
+             class="flex items-center gap-4 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-5 transition-all group">
+            <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center text-2xl flex-shrink-0">📞</div>
+            <div>
+              <p class="text-xs text-white/50 uppercase tracking-wider mb-0.5">Primary Phone</p>
+              <p class="font-bold text-lg group-hover:text-gold transition-colors">707-685-6192</p>
+            </div>
+          </a>
+
+          <a href="tel:7073894691"
+             class="flex items-center gap-4 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-5 transition-all group">
+            <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center text-2xl flex-shrink-0">📞</div>
+            <div>
+              <p class="text-xs text-white/50 uppercase tracking-wider mb-0.5">Secondary Phone</p>
+              <p class="font-bold text-lg group-hover:text-gold transition-colors">707-389-4691</p>
+            </div>
+          </a>
+
+          <a href="mailto:FAITHFULDOGPAWS@GMAIL.COM"
+             class="flex items-center gap-4 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-5 transition-all group">
+            <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center text-2xl flex-shrink-0">✉️</div>
+            <div>
+              <p class="text-xs text-white/50 uppercase tracking-wider mb-0.5">Email</p>
+              <p class="font-bold text-sm group-hover:text-gold transition-colors break-all">FAITHFULDOGPAWS@GMAIL.COM</p>
+            </div>
+          </a>
+
+          <div class="flex items-center gap-4 bg-white/5 border border-white/10 rounded-xl p-5">
+            <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center text-2xl flex-shrink-0">📍</div>
+            <div>
+              <p class="text-xs text-white/50 uppercase tracking-wider mb-0.5">Location</p>
+              <p class="font-semibold text-sm leading-snug">1819 N Texas St Unit J<br/>Fairfield, CA 94533</p>
+              <p class="text-white/40 text-xs mt-1">Pet Hotel Fairfield</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick contact form -->
+        <div class="reveal" style="transition-delay:0.15s">
+          <h3 class="font-display text-2xl font-bold text-white mb-6">Send a Message</h3>
+          <form
+            action="mailto:FAITHFULDOGPAWS@GMAIL.COM"
+            method="get"
+            enctype="text/plain"
+            class="space-y-4"
+          >
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs text-white/50 uppercase tracking-wider mb-1.5">Your Name</label>
+                <input
+                  type="text" name="name" placeholder="Jane Smith"
+                  class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-gold transition-colors text-sm"
+                  required
+                />
+              </div>
+              <div>
+                <label class="block text-xs text-white/50 uppercase tracking-wider mb-1.5">Phone</label>
+                <input
+                  type="tel" name="phone" placeholder="707-000-0000"
+                  class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-gold transition-colors text-sm"
+                />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs text-white/50 uppercase tracking-wider mb-1.5">Dog's Name &amp; Breed</label>
+              <input
+                type="text" name="dog" placeholder="Buddy — Labrador mix, 2 years old"
+                class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-gold transition-colors text-sm"
+              />
+            </div>
+            <div>
+              <label class="block text-xs text-white/50 uppercase tracking-wider mb-1.5">What do you need help with?</label>
+              <textarea
+                name="body" rows="4" placeholder="Tell me a bit about your dog and what you're hoping to work on..."
+                class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-gold transition-colors text-sm resize-none"
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class="w-full bg-gold hover:bg-gold-dark text-white font-bold py-4 rounded-xl transition-all hover:scale-[1.02] shadow-lg text-base"
+            >
+              Send Message 🐾
+            </button>
+            <p class="text-white/35 text-xs text-center">
+              Or call directly — calls and texts are always welcome.
+            </p>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════════ -->
+  <footer class="bg-charcoal-dark text-white/60 py-10 border-t border-white/5">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-3 gap-8 mb-8">
+
+        <!-- Brand -->
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-2xl">🐾</span>
+            <div>
+              <div class="font-display text-lg font-bold text-white">Faithful Paws</div>
+              <div class="text-xs text-gold tracking-widest uppercase">Dog Training</div>
+            </div>
+          </div>
+          <p class="text-sm leading-relaxed">
+            Professional, science-based dog training in Fairfield, CA. Building connection, clarity, and safety — one dog at a time.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#why-train" class="hover:text-gold transition-colors">Why Train Your Dog?</a></li>
+            <li><a href="#about" class="hover:text-gold transition-colors">About Faith</a></li>
+            <li><a href="#services" class="hover:text-gold transition-colors">Services</a></li>
+            <li><a href="#expectations" class="hover:text-gold transition-colors">Prep Guide</a></li>
+            <li><a href="#contact" class="hover:text-gold transition-colors">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Contact</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="tel:7076856192" class="hover:text-gold transition-colors">📞 707-685-6192</a></li>
+            <li><a href="tel:7073894691" class="hover:text-gold transition-colors">📞 707-389-4691</a></li>
+            <li><a href="mailto:FAITHFULDOGPAWS@GMAIL.COM" class="hover:text-gold transition-colors break-all">✉ FAITHFULDOGPAWS@GMAIL.COM</a></li>
+            <li class="text-white/50 pt-1">📍 1819 N Texas St Unit J<br/>&nbsp;&nbsp;&nbsp;&nbsp;Fairfield, CA 94533</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/35">
+        <p>© 2025 Faithful Paws / Pet Hotel Fairfield — Dog Training. Faith Norman. All rights reserved.</p>
+        <p>Fairfield, CA · Serving Solano County &amp; surrounding areas</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════════════
+       JAVASCRIPT
+  ════════════════════════════════════════════════ -->
+  <script>
+    // ── Nav background on scroll ──
+    const nav = document.getElementById('main-nav');
+    const stickyCta = document.getElementById('sticky-cta');
+    const heroSection = document.getElementById('hero');
+
+    function onScroll() {
+      const scrolled = window.scrollY > 60;
+      if (scrolled) {
+        nav.classList.add('bg-charcoal/95', 'backdrop-blur-md', 'shadow-lg');
+      } else {
+        nav.classList.remove('bg-charcoal/95', 'backdrop-blur-md', 'shadow-lg');
+      }
+
+      // Show sticky CTA after hero is scrolled past
+      const heroBtm = heroSection.offsetTop + heroSection.offsetHeight - 120;
+      if (window.scrollY > heroBtm) {
+        stickyCta.classList.remove('hidden-bar');
+      } else {
+        stickyCta.classList.add('hidden-bar');
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // ── Mobile menu ──
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    function closeMobile() {
+      mobileMenu.classList.add('hidden');
+    }
+
+    // ── Scroll reveal ──
+    const revealElements = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    revealElements.forEach(el => observer.observe(el));
+
+    // ── Smooth-scroll for anchor links ──
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offset = 80; // nav height
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
